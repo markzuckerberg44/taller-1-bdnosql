@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - leveldb_data:/app/data
+    environment:
+      - NODE_ENV=production
+      - LEVELDB_PATH=/app/data/crudt1-db
+    restart: unless-stopped
+
+volumes:
+  leveldb_data:
+    driver: local
